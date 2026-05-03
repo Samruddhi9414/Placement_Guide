@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}SkillTrack — AI Career Intelligence{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ AI-Powered Career Intelligence</div>
+    <h1 class="hero-title">Know exactly <em>where you stand</em><br>before your interview</h1>
+    <p class="hero-sub">Upload your resume. SkillTrack's NLP engine compares your profile against real company requirements and builds your personal preparation plan in seconds.</p>
+    <div class="hero-cta">
+      <a href="/upload" class="btn btn-primary">Analyze My Resume →</a>
+      <a href="#how" class="btn btn-ghost">See how it works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>6+</strong><span>Top Companies</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><strong>NLP</strong><span>Skill Extraction</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><strong>100%</strong><span>Free to Use</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card-float card-float-1">
+      <span class="cf-icon">✅</span>
+      <div><strong>Python</strong><br><small>Skill matched</small></div>
+    </div>
+    <div class="card-float card-float-2">
+      <span class="cf-icon">📊</span>
+      <div><strong>84% Match</strong><br><small>Amazon SDE</small></div>
+    </div>
+    <div class="card-float card-float-3">
+      <span class="cf-icon">🛤️</span>
+      <div><strong>4-week plan</strong><br><small>Ready for you</small></div>
+    </div>
+    <div class="hero-mockup">
+      <div class="mockup-bar">
+        <span></span><span></span><span></span>
+        <div class="mockup-title">SkillTrack Analysis</div>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-row">
+          <div class="mockup-label">Match Score</div>
+          <div class="mockup-progress"><div class="mockup-fill" style="width:78%"></div></div>
+          <div class="mockup-pct">78%</div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-label">Readiness</div>
+          <div class="mockup-progress"><div class="mockup-fill fill-amber" style="width:65%"></div></div>
+          <div class="mockup-pct">65%</div>
+        </div>
+        <div class="mockup-chips">
+          <span class="chip chip-green">Python ✓</span>
+          <span class="chip chip-green">SQL ✓</span>
+          <span class="chip chip-red">AWS ✗</span>
+          <span class="chip chip-red">System Design ✗</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Three steps to career clarity</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">📄</div>
+        <h3>Upload Resume</h3>
+        <p>Drag & drop your PDF or DOCX resume. Our parser extracts every skill and technology mention using NLP.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🎯</div>
+        <h3>Pick a Company</h3>
+        <p>Choose from top companies like Amazon, Google, Microsoft and more. We fetch their real skill requirements.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <h3>Get Your Plan</h3>
+        <p>Receive a match score, gap analysis, week-by-week roadmap, and curated YouTube resources — instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card fc-highlight">
+        <div class="fc-icon">🧠</div>
+        <h3>NLP Skill Extraction</h3>
+        <p>Powered by spaCy — accurately parses technical skills from any resume format without guesswork.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">📈</div>
+        <h3>Live Skill Matching</h3>
+        <p>Real-time comparison between your skills and company's actual job requirements with percentage scores.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">🛤️</div>
+        <h3>Personalized Roadmap</h3>
+        <p>Auto-generated week-by-week preparation plan tailored to your exact skill gaps.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">📚</div>
+        <h3>Curated Resources</h3>
+        <p>Hand-picked YouTube tutorials and courses for every missing skill, no searching required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <h2>Ready to know your readiness score?</h2>
+      <p>Join thousands of students who used SkillTrack to land their dream tech jobs.</p>
+      <a href="/upload" class="btn btn-primary btn-lg">Start Free Analysis →</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

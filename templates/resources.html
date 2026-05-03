@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Resources — SkillTrack{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="ph-label">Curated For You</div>
+    <h1 class="ph-title">Learning Resources</h1>
+    <p class="ph-sub">Hand-picked videos and courses to fill every skill gap in your profile.</p>
+  </div>
+</div>
+
+<div class="container resources-container">
+
+  {% if data.missing_skills %}
+  <div class="res-filter-bar">
+    <div class="rfb-label">Missing Skills:</div>
+    <div class="rfb-chips">
+      {% for skill in data.missing_skills %}
+      <span class="rfb-chip">{{ skill }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="resources-grid">
+    {% for res in data.resources %}
+    <div class="res-card" style="animation-delay: {{ loop.index0 * 0.08 }}s">
+      <a href="{{ res.url }}" target="_blank" class="res-thumb-link">
+        <div class="res-thumb">
+          <img src="{{ res.thumb }}" alt="{{ res.title }}" onerror="this.parentElement.innerHTML='<div class=\'thumb-fallback\'>▶</div>'">
+          <div class="res-play-btn">▶</div>
+          <div class="res-type-badge">{{ res.type }}</div>
+        </div>
+      </a>
+      <div class="res-body">
+        <div class="res-skill-tag">{{ res.skill }}</div>
+        <div class="res-title">{{ res.title }}</div>
+        <a href="{{ res.url }}" target="_blank" class="res-watch-btn">Watch Now →</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="roadmap-perfect">
+    <div class="rp-icon">🏆</div>
+    <h2>No missing skills to learn!</h2>
+    <p>You already have everything required. Here are some general resources to sharpen your edge before the interview.</p>
+    <div class="general-resources">
+      <a href="https://www.youtube.com/watch?v=xpDnVSmNFX0" target="_blank" class="gen-res-card">
+        <span>🏗️</span>
+        <div><strong>System Design Masterclass</strong><br><small>Gaurav Sen · YouTube</small></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=0IAPZzGSbME" target="_blank" class="gen-res-card">
+        <span>🧮</span>
+        <div><strong>DSA Full Course</strong><br><small>Abdul Bari · YouTube</small></div>
+      </a>
+      <a href="https://www.youtube.com/watch?v=rEJzOhC5ZtQ" target="_blank" class="gen-res-card">
+        <span>🎯</span>
+        <div><strong>Interview Tips & Strategies</strong><br><small>TechLead · YouTube</small></div>
+      </a>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="quick-actions">
+    <a href="/roadmap" class="qa-btn qa-ghost">← View Roadmap</a>
+    <a href="/upload" class="qa-btn qa-primary">🔄 Analyze Another →</a>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Analyze Resume — SkillTrack{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="ph-label">Step 1 of 1</div>
+    <h1 class="ph-title">Analyze Your Resume</h1>
+    <p class="ph-sub">Select a company and upload your resume to get your personalized career report.</p>
+  </div>
+</div>
+
+<div class="container upload-container">
+  {% if error %}
+  <div class="alert alert-error">⚠️ {{ error }}</div>
+  {% endif %}
+
+  <div class="upload-card">
+    <form id="analyzeForm" enctype="multipart/form-data">
+      
+      <div class="form-group">
+        <label class="form-label">🏢 Target Company</label>
+        <input type="text" name="company" id="companyInput" class="form-input" placeholder="e.g. Amazon, Google, TCS, Infosys..." required>
+        <div class="form-hint">Supported: Amazon, Google, Microsoft, Infosys, TCS, Atlas Copco</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">📄 Your Resume</label>
+        <div class="drop-zone" id="dropZone">
+          <div class="dz-icon">📁</div>
+          <div class="dz-text">Drag & drop your resume here</div>
+          <div class="dz-sub">or click to browse · PDF or DOCX · Max 5MB</div>
+          <input type="file" name="resume" id="resumeInput" accept=".pdf,.docx" required style="display:none">
+          <div class="dz-filename" id="dzFilename"></div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+        <span id="btnText">🔍 Analyze My Profile</span>
+        <span id="btnLoader" style="display:none">⏳ Analyzing...</span>
+      </button>
+    </form>
+
+    <div class="upload-info-row">
+      <div class="uir-item"><span>🔒</span> Private & Secure</div>
+      <div class="uir-item"><span>⚡</span> Results in seconds</div>
+      <div class="uir-item"><span>🆓</span> Completely free</div>
+    </div>
+  </div>
+
+  <div class="companies-preview">
+    <div class="cp-label">Supported Companies</div>
+    <div class="cp-chips">
+      <span class="cp-chip" onclick="setCompany('Amazon')">Amazon</span>
+      <span class="cp-chip" onclick="setCompany('Google')">Google</span>
+      <span class="cp-chip" onclick="setCompany('Microsoft')">Microsoft</span>
+      <span class="cp-chip" onclick="setCompany('Infosys')">Infosys</span>
+      <span class="cp-chip" onclick="setCompany('TCS')">TCS</span>
+      <span class="cp-chip" onclick="setCompany('Atlas Copco')">Atlas Copco</span>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+  const dropZone = document.getElementById('dropZone');
+  const resumeInput = document.getElementById('resumeInput');
+  const dzFilename = document.getElementById('dzFilename');
+
+  dropZone.addEventListener('click', () => resumeInput.click());
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dz-active'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dz-active'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('dz-active');
+    const file = e.dataTransfer.files[0];
+    if (file) { resumeInput.files = e.dataTransfer.files; showFile(file.name); }
+  });
+  resumeInput.addEventListener('change', () => {
+    if (resumeInput.files[0]) showFile(resumeInput.files[0].name);
+  });
+  function showFile(name) {
+    dzFilename.textContent = '✅ ' + name;
+    dzFilename.style.display = 'block';
+    dropZone.classList.add('dz-has-file');
+  }
+  function setCompany(name) {
+    document.getElementById('companyInput').value = name;
+  }
+
+  document.getElementById('analyzeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    document.getElementById('btnText').style.display = 'none';
+    document.getElementById('btnLoader').style.display = 'inline';
+    btn.disabled = true;
+
+    const formData = new FormData(e.target);
+    const res = await fetch('/analyze', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (data.redirect) {
+      window.location.href = data.redirect;
+    } else {
+      alert(data.error || 'Something went wrong.');
+      document.getElementById('btnText').style.display = 'inline';
+      document.getElementById('btnLoader').style.display = 'none';
+      btn.disabled = false;
+    }
+  });
+</script>
+{% endblock %}

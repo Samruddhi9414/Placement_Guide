@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Roadmap — SkillTrack{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="ph-label">Your Personal Plan</div>
+    <h1 class="ph-title">Preparation Roadmap</h1>
+    <p class="ph-sub">Week-by-week action plan to become {{ data.company.name }}-ready.</p>
+  </div>
+</div>
+
+<div class="container roadmap-container">
+
+  <div class="roadmap-meta">
+    <div class="rm-stat">
+      <strong>{{ data.roadmap | length }}</strong>
+      <span>Total Steps</span>
+    </div>
+    <div class="rm-stat">
+      <strong>{{ data.missing_skills | length }}</strong>
+      <span>Skills to Learn</span>
+    </div>
+    <div class="rm-stat">
+      <strong>{{ data.readiness_label }}</strong>
+      <span>Current Readiness</span>
+    </div>
+  </div>
+
+  {% if data.missing_skills %}
+  <div class="timeline">
+    {% for item in data.roadmap %}
+    <div class="timeline-item" style="animation-delay: {{ loop.index0 * 0.1 }}s">
+      <div class="tl-marker">
+        <div class="tl-dot">{{ loop.index }}</div>
+        {% if not loop.last %}<div class="tl-line"></div>{% endif %}
+      </div>
+      <div class="tl-card">
+        <div class="tl-week">{{ item.week }}</div>
+        <div class="tl-title">
+          <span class="tl-icon">{{ item.icon }}</span>
+          {{ item.title }}
+        </div>
+        <div class="tl-desc">{{ item.desc }}</div>
+        <div class="tl-actions">
+          <a href="/resources" class="tl-link">Find Resources →</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- Final milestone -->
+    <div class="timeline-item">
+      <div class="tl-marker">
+        <div class="tl-dot tl-dot-final">🎯</div>
+      </div>
+      <div class="tl-card tl-card-final">
+        <div class="tl-week">Final Stage</div>
+        <div class="tl-title">🏆 Interview Ready!</div>
+        <div class="tl-desc">Complete mock interviews, revise all topics, and apply with confidence to {{ data.company.name }}.</div>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="roadmap-perfect">
+    <div class="rp-icon">🎉</div>
+    <h2>You're already interview-ready!</h2>
+    <p>You have all the required skills for <strong>{{ data.company.name }}</strong>. Focus on mock interviews, system design discussions, and behavioural preparation.</p>
+    <div class="rp-tips">
+      <div class="rp-tip">💬 Practice STAR format answers</div>
+      <div class="rp-tip">🧠 Revise system design concepts</div>
+      <div class="rp-tip">🔁 Do 5 mock interviews</div>
+      <div class="rp-tip">📑 Polish your portfolio projects</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="quick-actions">
+    <a href="/dashboard" class="qa-btn qa-ghost">← Back to Dashboard</a>
+    <a href="/resources" class="qa-btn qa-primary">📚 Get Resources →</a>
+  </div>
+</div>
+
+{% endblock %}

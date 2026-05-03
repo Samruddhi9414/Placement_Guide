@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}SkillTrack{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span>SkillTrack</span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+      <a href="/upload" class="nav-link {% if request.path == '/upload' %}active{% endif %}">Analyze</a>
+      <a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="/roadmap" class="nav-link {% if request.path == '/roadmap' %}active{% endif %}">Roadmap</a>
+      <a href="/resources" class="nav-link {% if request.path == '/resources' %}active{% endif %}">Resources</a>
+    </div>
+    <div class="nav-hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/">Home</a>
+    <a href="/upload">Analyze</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/roadmap">Roadmap</a>
+    <a href="/resources">Resources</a>
+  </div>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="brand-icon">⚡</span> <strong>SkillTrack</strong> — AI-Powered Career Intelligence
+      <span class="footer-sep">·</span> Built for ambitious engineers
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

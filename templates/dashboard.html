@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SkillTrack{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <div class="ph-label">Analysis Complete</div>
+    <h1 class="ph-title">Your Profile Dashboard</h1>
+    <p class="ph-sub">Results for <strong>{{ data.company.name }}</strong> · {{ data.readiness_label }} Readiness</p>
+  </div>
+</div>
+
+<div class="container dashboard-container">
+
+  <!-- Score Cards Row -->
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="score-ring" data-pct="{{ data.match_pct }}">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="8"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="8"
+            stroke-dasharray="326.7"
+            stroke-dashoffset="{{ 326.7 - (326.7 * data.match_pct / 100) }}"
+            stroke-linecap="round" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="score-ring-label">{{ data.match_pct }}%</div>
+      </div>
+      <div class="score-card-title">Skill Match</div>
+      <div class="score-card-sub">vs {{ data.company.name }}</div>
+    </div>
+
+    <div class="score-card">
+      <div class="score-ring" data-pct="{{ data.readiness }}">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="8"/>
+          <circle cx="60" cy="60" r="52" fill="none"
+            stroke="{% if data.readiness >= 80 %}#22c55e{% elif data.readiness >= 50 %}#f59e0b{% else %}#ef4444{% endif %}"
+            stroke-width="8"
+            stroke-dasharray="326.7"
+            stroke-dashoffset="{{ 326.7 - (326.7 * data.readiness / 100) }}"
+            stroke-linecap="round" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="score-ring-label">{{ data.readiness }}%</div>
+      </div>
+      <div class="score-card-title">Readiness Score</div>
+      <div class="score-card-sub score-badge
+        {% if data.readiness >= 80 %}badge-green{% elif data.readiness >= 50 %}badge-amber{% else %}badge-red{% endif %}">
+        {{ data.readiness_label }}
+      </div>
+    </div>
+
+    <div class="score-card stats-card">
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num stat-green">{{ data.found_skills | length }}</div>
+          <div class="stat-lbl">Skills Matched</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <div class="stat-num stat-red">{{ data.missing_skills | length }}</div>
+          <div class="stat-lbl">Skills Missing</div>
+        </div>
+      </div>
+      <div class="stat-row-2">
+        <div class="stat-item">
+          <div class="stat-num">{{ data.company.required_skills | length }}</div>
+          <div class="stat-lbl">Total Required</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <div class="stat-num">{{ data.roadmap | length }}</div>
+          <div class="stat-lbl">Roadmap Steps</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Info -->
+  <div class="info-card">
+    <div class="ic-header">
+      <div class="ic-title">🏢 About {{ data.company.name }}</div>
+      <div class="ic-pkg">💼 {{ data.company.package }}</div>
+    </div>
+    <p class="ic-desc">{{ data.company.info }}</p>
+    <div class="ic-process">
+      <div class="icp-title">📝 Hiring Process</div>
+      <div class="process-steps">
+        {% for step in data.company.hiring_process %}
+        <div class="process-step">{{ step }}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Section -->
+  <div class="skills-row">
+    <div class="skills-panel">
+      <div class="sp-header sp-green">✅ Skills You Have ({{ data.found_skills | length }})</div>
+      <div class="skills-chips">
+        {% for skill in data.found_skills %}
+        <span class="skill-chip sc-green">{{ skill }}</span>
+        {% else %}
+        <span class="sp-empty">No matching skills found. Let's fix that!</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="skills-panel">
+      <div class="sp-header sp-red">❌ Skills to Acquire ({{ data.missing_skills | length }})</div>
+      <div class="skills-chips">
+        {% for skill in data.missing_skills %}
+        <span class="skill-chip sc-red">{{ skill }}</span>
+        {% else %}
+        <span class="sp-empty">🎉 You have all required skills!</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <a href="/roadmap" class="qa-btn qa-primary">🛤️ View My Roadmap →</a>
+    <a href="/resources" class="qa-btn qa-secondary">📚 Learning Resources →</a>
+    <a href="/upload" class="qa-btn qa-ghost">🔄 Analyze Another</a>
+  </div>
+
+</div>
+{% endblock %}
